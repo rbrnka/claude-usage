@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="usage-line logo">
+  <rect width="512" height="512" rx="112" fill="#17171c"/>
+  <path d="M112 124l84 76-84 76" fill="none" stroke="#f2f2f5" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="90" y="340" width="74" height="60" rx="14" fill="#a3a3ad"/>
+  <rect x="176" y="340" width="74" height="60" rx="14" fill="#e5c07b"/>
+  <rect x="262" y="340" width="74" height="60" rx="14" fill="#f0706a"/>
+  <rect x="348" y="340" width="74" height="60" rx="14" fill="#3b3b45"/>
+</svg>

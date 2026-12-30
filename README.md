@@ -1,16 +1,10 @@
+<img src="logo.svg" alt="" width="96">
+
 # claude-usage
 
-A status line under the Claude Code prompt: model, folder and git branch on the left, context and usage limits on the right.
+A status line under the Claude Code prompt: model, folder and git branch on the left, context and usage limits on the right. When you are on pace to hit a limit before it resets, it warns you.
 
-```
-Opus 5.6 · claude-usage  main*      ctx ▓▓▓░░░░░ 38%   5h ▓▓░░░░░░ 24% 3h12m   7d ▓▓▓▓░░░░ 48% 2d4h
-```
-
-When you are on pace to hit a limit before it resets, it warns you:
-
-```
-Opus 5.6          ctx ▓▓▓▓▓▓▓░ 82%   5h ▓▓▓▓▓░░░ 60% 3h10m ⚠ out in 1h14m   7d ▓▓▓▓▓░░░ 61% 2d4h
-```
+![Two sample status lines. On a normal day everything is grey. When going too fast, context at 82% is red, and the 5-hour limit at 60% is yellow and says "out in 1h14m".](demo.png)
 
 It comes as a Claude Code skill that sets up a [status line](https://code.claude.com/docs/en/statusline). No dependencies, no network requests, no credentials read.
 
