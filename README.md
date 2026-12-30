@@ -73,9 +73,18 @@ The first change saves your old settings as `settings.json.usage-line-backup`.
 | `⚠ out in 1h20m` | At your average pace in this window, the limit runs out before it resets |
 | `--` | No data yet |
 
-Limits are dim below 70%, yellow from 70% and red from 90%. Context turns yellow at 60% and red at 80%. A limit with a pace warning is at least yellow.
+### Colours
+
+| Part | Dim | Yellow | Red |
+| :- | :- | :- | :- |
+| `5h` and `7d` | below 70% | from 70%, or earlier with a pace warning | from 90% |
+| `ctx` | below 60% | from 60% | from 80% |
+
+### Pace warning
 
 The pace warning waits until 10% of the limit is used and 5% of the window has passed (15 minutes for `5h`, about 8 hours for `7d`), because earlier estimates jump around.
+
+### Narrow terminals
 
 In a narrow terminal, parts disappear in this order: folder and branch, model, bars, reset times, 7-day limit, pace warning text.
 
