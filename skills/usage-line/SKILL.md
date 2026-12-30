@@ -1,6 +1,6 @@
 ---
 name: usage-line
-description: Install, check, fix or remove the status line that shows 5-hour and 7-day usage limits at the bottom right of Claude Code. Use for "show my usage limits", "usage line missing" or "remove the usage line".
+description: Install, check, fix or remove the status line that shows model, folder, git branch, context and 5-hour and 7-day usage limits at the bottom of Claude Code. Use for "show my usage limits", "show context in the status line", "usage line missing" or "remove the usage line".
 argument-hint: "[install|status|uninstall]"
 ---
 
@@ -9,7 +9,7 @@ argument-hint: "[install|status|uninstall]"
 Manages a status line in the user's own Claude Code settings:
 
 ```
-5h ▓░░░░░░░ 12% 1h32m   7d ░░░░░░░░ 4% 4d13h
+Opus 5.6 · claude-usage  main*      ctx ▓▓▓░░░░░ 38%   5h ▓▓░░░░░░ 24% 3h12m   7d ▓▓▓▓░░░░ 48% 2d4h
 ```
 
 This skill only sets the line up. Claude Code draws it, so it stays visible when the skill is not running. It needs Node.js.
@@ -41,4 +41,7 @@ Run `status` first, then match the symptom:
 - **`disableAllHooks` is on:** it turns status lines off too. Ask before changing it.
 - **`--` stays after several messages:** the plan may not report limits to the status line.
 - **Numbers differ from `/usage`:** the line uses this session's last response, so it can lag.
+- **`⚠ out in 1h20m`:** an estimate. At the average pace in this window, that limit runs out before it resets.
+- **Parts are missing:** a narrow terminal drops folder and branch first, then model, bars, reset times and the 7-day limit.
+- **No branch:** the folder is not a git repository, or git is not on the PATH.
 - **A model-specific weekly limit is missing:** the line covers only the 5-hour and overall 7-day limits.

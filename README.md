@@ -1,9 +1,15 @@
 # claude-usage
 
-Your Claude Code usage limits, always visible under the prompt, aligned right.
+A status line under the Claude Code prompt: model, folder and git branch on the left, context and usage limits on the right.
 
 ```
-                     5h ▓░░░░░░░ 12% 1h32m   7d ░░░░░░░░ 4% 4d13h
+Opus 5.6 · claude-usage  main*      ctx ▓▓▓░░░░░ 38%   5h ▓▓░░░░░░ 24% 3h12m   7d ▓▓▓▓░░░░ 48% 2d4h
+```
+
+When you are on pace to hit a limit before it resets, it warns you:
+
+```
+Opus 5.6          ctx ▓▓▓▓▓▓▓░ 82%   5h ▓▓▓▓▓░░░ 60% 3h10m ⚠ out in 1h14m   7d ▓▓▓▓▓░░░ 61% 2d4h
 ```
 
 It comes as a Claude Code skill that sets up a [status line](https://code.claude.com/docs/en/statusline). No dependencies, no network requests, no credentials read.
@@ -12,7 +18,8 @@ It comes as a Claude Code skill that sets up a [status line](https://code.claude
 
 - Claude Code
 - Node.js on your PATH
-- A plan that reports usage limits. The Claude Code docs list Pro, Max and Ultra.
+- Git, optional, for the branch
+- A plan that reports usage limits, for `5h` and `7d`. The Claude Code docs list Pro, Max and Ultra.
 
 ## Install
 
@@ -57,16 +64,25 @@ The first change saves your old settings as `settings.json.usage-line-backup`.
 
 | Part | Meaning |
 | :- | :- |
+| `Opus 5.6` | Current model |
+| `claude-usage  main*` | Folder and git branch. `*` means uncommitted changes, including new files. |
+| `ctx` | Context used, as reported by Claude Code. With auto-compact on, 100% is where it compacts. |
 | `5h` | 5-hour limit used |
 | `7d` | 7-day limit used, all models |
 | `1h32m` | Time until that limit resets |
-| `--` | No data for that limit |
+| `⚠ out in 1h20m` | At your average pace in this window, the limit runs out before it resets |
+| `--` | No data yet |
 
-Text is dim below 70%, yellow from 70% and red from 90%. In a narrow terminal, the bars and reset times go first, then the 7-day limit.
+Limits are dim below 70%, yellow from 70% and red from 90%. Context turns yellow at 60% and red at 80%. A limit with a pace warning is at least yellow.
+
+The pace warning waits until 10% of the limit is used and 5% of the window has passed (15 minutes for `5h`, about 8 hours for `7d`), because earlier estimates jump around.
+
+In a narrow terminal, parts disappear in this order: folder and branch, model, bars, reset times, 7-day limit, pace warning text.
 
 ## Known limits
 
 - The numbers come from the current session's last response, so they can lag behind `/usage`.
+- The `*` is missing if `git status` takes longer than 0.4 seconds.
 - Weekly limits for a single model are not shown.
 - `--` is normal before the first response. If it stays, your plan may not report limits.
 
